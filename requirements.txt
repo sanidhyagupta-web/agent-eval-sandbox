@@ -1,0 +1,12 @@
+# Standard library (no install needed — listed for documentation)
+# decimal
+# dataclasses
+# typing
+
+# Runtime dependencies
+sqlalchemy>=2.0
+redis>=5.0
+celery>=5.3
+
+# Development / testing
+pytest>=8.0
