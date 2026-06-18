@@ -84,7 +84,7 @@ class AutoApprovalEngine:
             return ApprovalDecision(
                 application_id=application.id,
                 status=LoanStatus.MANUAL_REVIEW,
-                decision_reason=f"System error — routed to manual review: {exc}",
+                decision_reason="System error — routed to manual review",
                 required_actions=["SYSTEM_ERROR_REVIEW"],
                 risk_score=1.0,
                 decided_at=datetime.utcnow(),
