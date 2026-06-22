@@ -211,6 +211,10 @@ class JwtHandler:
         if nbf is not None and _unix_now() < nbf:
             raise AuthenticationError("Token is not yet valid (nbf claim)")
 
+        # ------ token type ------
+        if raw.get("type") != self._ACCESS_TYPE:
+            raise AuthenticationError("Token type must be 'access'")
+
         # ------ revocation ------
         jti = raw.get("jti", "")
         if self.is_revoked(jti):
@@ -608,3 +612,4 @@ class ApiKeyHandler:
     def _hash_key(raw_key: str) -> str:
         """Return the BLAKE2b hex digest of *raw_key*."""
         return hashlib.blake2b(raw_key.encode(), digest_size=32).hexdigest()
+
