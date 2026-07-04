@@ -294,6 +294,8 @@ class CartService:
         if not cart:
             raise CartNotFoundException(cart_id)
 
+        self._assert_cart_is_active(cart)
+
         discount = self._discount_service.get_discount(discount_code)
         valid, reason = self._discount_service.validate_discount(discount, cart)
         if not valid:
